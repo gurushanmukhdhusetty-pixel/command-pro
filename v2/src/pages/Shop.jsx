@@ -118,9 +118,9 @@ export default function Shop() {
           </div>
         </div>
         {list.length ? (
-          <div className="grid">
+          <div className="grid look">
             {list.map(({ p }, i) => (
-              <ProductCard key={p.id} p={p} index={i} sizes="(max-width: 820px) 50vw, 25vw" />
+              <ProductCard key={p.id} p={p} sizes={i % 3 === 0 ? "(max-width: 820px) 100vw, 33vw" : "(max-width: 820px) 50vw, 33vw"} />
             ))}
           </div>
         ) : (
