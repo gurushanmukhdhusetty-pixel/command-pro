@@ -5,10 +5,10 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 export const METAL = {
-  silver: { color: '#f4f3f0', roughness: 0.16 },
+  silver: { color: '#eceef0', roughness: 0.16 },
   oxidised: { color: '#e4e2de', roughness: 0.26 },
   gold: { color: '#e9c07a', roughness: 0.17 },
-  gold24: { color: '#ffc44d', roughness: 0.1 },
+  gold24: { color: '#f0c46e', roughness: 0.12 },
 };
 
 const mk = (w, h) => {

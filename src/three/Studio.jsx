@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AccumulativeShadows, Environment, Lightformer, RandomizedLight } from '@react-three/drei';
 import { EffectComposer, N8AO, Bloom, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
-import { MODELS } from './Models';
+import { CoinModel, MODELS } from './Models';
 import { EnvBinder, Velvet } from './jewel';
 
 export const BACKDROP = {
@@ -38,7 +38,7 @@ export const POSE = {
   bowl: { el: 0.5 },
   kumkum: { el: 0.32 },
   thali: { el: 0.75 },
-  coin: { rot: [0, 0, 0], el: 0.95, coinFlat: true },
+  coin: { rot: [0, 0, 0], el: 0.68, coinFlat: true, zoom: 0.72 },
   bar: { el: 0.75 },
 };
 
@@ -141,9 +141,9 @@ function Stage({ subject, view, look, onReady }) {
       {pose.stand === 'bangle' && <BangleStand look={look} />}
       {pose.stand === 'ear' && standH > 0 && <EarStand look={look} height={standH} />}
       <group ref={inner}>
-        <group rotation={pose.coinFlat ? [0, 0.3, 0] : pose.rot || [0, 0, 0]}>
+        <group rotation={pose.coinFlat ? [0, subject.coinRot ?? 0.3 + Math.PI / 2, 0] : pose.rot || [0, 0, 0]}>
           {subject.kind === 'coin' ? (
-            <MODELS.coin finish={subject.finish} label={subject.label} />
+            <CoinModel finish={subject.finish} label={subject.label} rotation={[0, 0, 0]} />
           ) : (
             <Model finish={subject.finish} gem={subject.gem} variant={subject.variant} label={subject.label} flat={pose.flat} />
           )}
@@ -164,8 +164,8 @@ export function Lights() {
       <Lightformer form="rect" intensity={6} position={[6, 2.5, 1]} rotation-y={-Math.PI / 2} scale={[2, 10, 1]} />
       <Lightformer form="rect" intensity={3.5} position={[0, 3, 8]} scale={[14, 4, 1]} />
       <Lightformer form="rect" intensity={2.5} position={[0, 3, -8]} rotation-y={Math.PI} scale={[14, 4, 1]} />
-      <Lightformer form="ring" intensity={5} color="#fff2dc" position={[3, 5, -5]} scale={2.5} />
-      <Lightformer form="rect" intensity={0.8} color="#d9b38c" position={[0, -4, 0]} rotation-x={-Math.PI / 2} scale={[14, 14, 1]} />
+      <Lightformer form="ring" intensity={5} color="#ffffff" position={[3, 5, -5]} scale={2.5} />
+      <Lightformer form="rect" intensity={0.5} color="#f4f4f4" position={[0, -4, 0]} rotation-x={-Math.PI / 2} scale={[14, 14, 1]} />
     </Environment>
     </>
   );
@@ -187,14 +187,14 @@ export function StudioShot({ subject, view = 0, line = 'bridal', quality = 'high
       shadows
       dpr={1}
       camera={{ fov: 24, position: [0, 3, 8] }}
-      gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+      gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.92 }}
       onCreated={({ gl }) => {
         gl.outputColorSpace = THREE.SRGBColorSpace;
       }}>
       <color attach="background" args={[look.bg]} />
       <fog attach="fog" args={[look.bg, 10, 30]} />
       <Lights />
-      <spotLight position={[1.5, 10, 5]} angle={0.6} penumbra={1} intensity={28} decay={1.5} color="#fff4e6" />
+      <spotLight position={[1.5, 10, 5]} angle={0.6} penumbra={1} intensity={28} decay={1.5} color="#ffffff" />
       <spotLight position={[-6, 4, -3]} angle={0.5} penumbra={1} intensity={25} decay={1.5} color="#ffe2c4" />
       <Sweep look={look} />
       <Stage subject={subject} view={view} look={look} />
