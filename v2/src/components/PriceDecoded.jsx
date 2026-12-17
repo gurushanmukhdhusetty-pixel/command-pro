@@ -9,7 +9,7 @@ export default function PriceDecoded({ p, rate, compact = false }) {
   const base = priceProduct(p, rate);
   const pr = priceProduct(p, rate, shift / 100);
   const segs = [
-    { k: 'metal', label: 'Silver value', v: pr.metal, note: `${p.weight} g × ${rupee2(pr.rate)}/g × ${PURITY[p.purity].factor}` },
+    { k: 'metal', label: 'Silver value', v: pr.metal, note: `${p.weight} g × ${rupee2(pr.rate)}/g${PURITY[p.purity].factor < 1 ? ` × ${PURITY[p.purity].factor * 100}% purity` : ' · 99.9 fine'}` },
     { k: 'making', label: 'Craftsmanship', v: pr.making, note: `₹${p.making}/g making` },
     ...(pr.extrasTotal ? [{ k: 'extras', label: 'Stones & finishes', v: pr.extrasTotal, note: pr.extras.map((e) => e.label).join(', ') }] : []),
     { k: 'hall', label: 'BIS hallmark', v: pr.hallmark, note: 'HUID per piece' },

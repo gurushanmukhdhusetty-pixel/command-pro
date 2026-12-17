@@ -1422,3 +1422,35 @@ html:not(.cursor-on) .cur-dot,
 html:not(.cursor-on) .cur-ring {
   opacity: 0;
 }
+
+/* ── mobile polish (from device testing) ── */
+.hdr-bar {
+  background: rgba(244, 238, 227, 0.97);
+}
+@media (max-width: 820px) {
+  .hdr:not(.over) .hdr-bar {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+/* lining (even-height) numerals wherever the serif shows numbers */
+body,
+.display,
+.h2,
+.h3,
+.card-name,
+.qv-price,
+.dec-total,
+.calc-out,
+.sum,
+.buybar,
+.bcard-foot,
+.bt-prices,
+.vault-price,
+.sources,
+.tbl,
+.tr-total {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
