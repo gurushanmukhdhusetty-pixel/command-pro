@@ -545,3 +545,6 @@ html.motion [data-reveal] {
     flex: 1;
   }
 }
+img.pimg {
+  height: auto;
+}

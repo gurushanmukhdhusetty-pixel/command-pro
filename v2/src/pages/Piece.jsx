@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Img from '../components/Img';
 import Icon from '../components/Icon';
-import Odometer from '../components/Odometer';
 import PriceDecoded from '../components/PriceDecoded';
 import ProductCard from '../components/ProductCard';
-import { Accordion, Magnetic } from '../components/Bits';
+import { Accordion } from '../components/Bits';
 import { Lines, usePageMotion, useMeta } from '../lib/motion';
-import { useRates, statusLabel } from '../lib/rates';
+import { useRates } from '../lib/rates';
 import { useStore } from '../lib/store';
 import { priceProduct, PURITY, exchangeValue } from '../lib/pricing';
 import { grams, rupee, rupee2 } from '../lib/format';
@@ -59,10 +58,10 @@ export default function Piece() {
   const p = byId(id);
   const root = useRef();
   const lens = useRef();
-  const { rates, status, source } = useRates();
+  const { rates, status } = useRates();
   const { add, toggleSave, saved, viewed, recent, locks, lock, unlock } = useStore();
   const [size, setSize] = useState('');
-  const [qty, setQty] = useState(1);
+  const [slide, setSlide] = useState(0);
   const [lb, setLb] = useState(false);
   useMeta(p?.name, p?.description);
   usePageMotion(root, [id]);
@@ -70,7 +69,7 @@ export default function Piece() {
     if (!p) return;
     viewed(p.id);
     setSize(p.sizes?.[1] || p.sizes?.[0] || '');
-    setQty(1);
+    setSlide(0);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!p) return <NotFound />;
 
@@ -82,7 +81,7 @@ export default function Piece() {
   const seen = recent.filter((r) => r !== p.id).map(byId).filter(Boolean).slice(0, 4);
   const until = lk && new Date(lk.until).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
   const wa = encodeURIComponent(
-    `Namaste Krishna Jewelers! I'd like to order:\n${p.name}${size ? ` (size ${size})` : ''} × ${qty}\n${grams(p.weight)}, ${PURITY[p.purity].label}\nPrice shown: ${rupee(price.total * qty)} at silver ${rupee2(rate)}/g${lk ? ` (rate locked until ${until})` : ''}\n${location.href}`,
+    `Namaste Krishna Jewelers! I'd like to order:\n${p.name}${size ? ` (size ${size})` : ''}\n${grams(p.weight)}, ${PURITY[p.purity].label}\nPrice shown: ${rupee(price.total)} at silver ${rupee2(rate)}/g${lk ? ` (rate locked until ${until})` : ''}\n${location.href}`,
   );
   const ld = {
     '@context': 'https://schema.org',
@@ -102,147 +101,156 @@ export default function Piece() {
   };
 
   return (
-    <div className="page piece" ref={root}>
+    <div className="page piece pp" ref={root}>
       <script type="application/ld+json">{JSON.stringify(ld)}</script>
-      <div className="wrap piece-grid">
-        <div className="piece-media">
-          <div className="piece-lens" ref={lens} onMouseMove={moveLens} onClick={() => setLb(true)} data-cursor="Zoom">
-            <Img id={p.id} alt={p.name} sizes="(max-width: 820px) 100vw, 55vw" eager style={{ viewTransitionName: 'piece-img' }} />
-          </div>
-          <p className="piece-hint">Hover to look closer · click for full screen</p>
-        </div>
-        <div className="piece-info">
-          <nav className="crumbs">
-            <Link to="/shop" viewTransition>
-              Shop
-            </Link>
-            <span>/</span>
-            <Link to={`/shop/${p.line}`} viewTransition>
-              {LINES[p.line].name}
-            </Link>
-          </nav>
-          <p className="eyebrow">{p.category}</p>
-          <Lines as="h1" className="piece-name" immediate key={p.id}>
-            {p.name}
-          </Lines>
-          <p className="piece-pieces">{p.pieces}</p>
-          <div className="piece-price">
-            <Odometer value={price.total * qty} />
-            <span className={`pill ${lk ? 'locked' : status}`}>
-              <i /> {lk ? 'Rate locked' : statusLabel(status)}
-            </span>
-          </div>
-          <p className="muted small">
-            Incl. {PRICING.gstPct}% GST · silver {rupee2(rate)}/g · {lk ? `locked until ${until}` : source}
-          </p>
-          <div className="specs">
-            <div>
-              <small>Weight</small>
-              <b>{grams(p.weight)}</b>
-            </div>
-            <div>
-              <small>Purity</small>
-              <b>{PURITY[p.purity].short}</b>
-            </div>
-            <div>
-              <small>Hallmark</small>
-              <b>BIS · HUID</b>
-            </div>
-            <div>
-              <small>Made in</small>
-              <b>Hyderabad</b>
-            </div>
-          </div>
-          {p.sizes && (
-            <div className="flt">
-              <small>Size</small>
-              <div className="chips">
-                {p.sizes.map((s) => (
-                  <button key={s} className={`chip ${size === s ? 'on' : ''}`} onClick={() => setSize(s)}>
-                    {s}
-                  </button>
-                ))}
+      <div className="pp-grid">
+        <div className="pp-gallery">
+          <div className="pp-frames" onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+            <figure className="pp-frame">
+              <div className="pp-lens" ref={lens} onMouseMove={moveLens} onClick={() => setLb(true)} data-cursor="Zoom">
+                <Img id={p.id} alt={p.name} sizes="(max-width: 820px) 100vw, 58vw" eager />
               </div>
-            </div>
-          )}
-          <div className="buy">
-            <div className="qty">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Less">
-                <Icon name="minus" size={16} />
-              </button>
-              <span>{qty}</span>
-              <button onClick={() => setQty((q) => q + 1)} aria-label="More">
-                <Icon name="plus" size={16} />
-              </button>
-            </div>
-            <Magnetic strength={0.2}>
-              <button className="btn btn-dark btn-wide" onClick={() => add(p.id, { size, qty })}>
-                Add to bag · {rupee(price.total * qty)}
-              </button>
-            </Magnetic>
-            <button className={`btn btn-icon ${saved.includes(p.id) ? 'on' : ''}`} onClick={() => toggleSave(p.id)} aria-label="Save">
-              <Icon name="heart" />
-            </button>
+            </figure>
+            <figure className="pp-frame pp-detail" onClick={() => setLb(true)} data-cursor="Zoom">
+              <Img id={p.id} alt={`${p.name} — detail`} sizes="(max-width: 820px) 100vw, 58vw" />
+              <figcaption>Detail</figcaption>
+            </figure>
           </div>
-          <div className="buy-2">
-            <a className="btn btn-wa" href={`https://wa.me/${STORE.whatsapp}?text=${wa}`} target="_blank" rel="noreferrer">
-              <Icon name="whatsapp" /> Order on WhatsApp
-            </a>
-            {lk ? (
-              <button className="btn btn-line" onClick={() => unlock(p.id)}>
-                <Icon name="lock" size={16} /> Locked · <Countdown until={lk.until} />
-              </button>
-            ) : (
-              <button className="btn btn-line" onClick={() => lock(p.id, rates.silver, PRICING.lockMinutes)}>
-                <Icon name="lock" size={16} /> Lock price {PRICING.lockMinutes} min
-              </button>
+          <div className="pp-dots" aria-hidden="true">
+            <i className={slide === 0 ? 'on' : ''} />
+            <i className={slide === 1 ? 'on' : ''} />
+          </div>
+        </div>
+        <div className="pp-info">
+          <div className="pp-sticky">
+            <nav className="pp-crumbs">
+              <Link to={`/shop/${p.line}`} viewTransition>
+                {LINES[p.line].name}
+              </Link>
+            </nav>
+            <Lines as="h1" className="pp-name" immediate key={p.id}>
+              {p.name}
+            </Lines>
+            <p className="pp-pieces">{p.pieces}</p>
+            <div className="pp-price">
+              <span key={price.total} className="flash">
+                {rupee(price.total)}
+              </span>
+              <small>Inclusive of all taxes</small>
+            </div>
+            <p className="pp-rate">
+              <i className={`dot-live ${lk ? 'locked' : status}`} />
+              {lk ? `Today’s rate held at ${rupee2(rate)}/g until ${until}` : `Priced on today’s Hyderabad silver rate, ${rupee2(rate)}/g`}
+            </p>
+            {p.sizes && (
+              <div className="pp-sizes">
+                <small>Size</small>
+                <div>
+                  {p.sizes.map((s) => (
+                    <button key={s} className={size === s ? 'on' : ''} onClick={() => setSize(s)}>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
+            <button className="pp-add" onClick={() => add(p.id, { size, qty: 1 })}>
+              Add to bag
+            </button>
+            <div className="pp-links">
+              <a href={`https://wa.me/${STORE.whatsapp}?text=${wa}`} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" size={16} stroke={1.3} /> Order via WhatsApp
+              </a>
+              {lk ? (
+                <button onClick={() => unlock(p.id)}>
+                  <Icon name="lock" size={15} stroke={1.3} /> Rate held · <Countdown until={lk.until} />
+                </button>
+              ) : (
+                <button onClick={() => lock(p.id, rates.silver, PRICING.lockMinutes)}>
+                  <Icon name="lock" size={15} stroke={1.3} /> Hold today’s rate
+                </button>
+              )}
+              <button onClick={() => toggleSave(p.id)} className={saved.includes(p.id) ? 'on' : ''}>
+                <Icon name="heart" size={15} stroke={1.3} /> {saved.includes(p.id) ? 'Saved' : 'Save'}
+              </button>
+            </div>
+            <p className="pp-desc">{p.description}</p>
+            <Accordion
+              open={-1}
+              items={[
+                ['How this price is made', <PriceDecoded key="pd" p={p} rate={rate} />],
+                [
+                  'Details',
+                  <dl key="dl" className="pp-dl">
+                    <div>
+                      <dt>Weight</dt>
+                      <dd>{grams(p.weight)} (approx.)</dd>
+                    </div>
+                    <div>
+                      <dt>Metal</dt>
+                      <dd>{PURITY[p.purity].label}</dd>
+                    </div>
+                    <div>
+                      <dt>Hallmark</dt>
+                      <dd>BIS hallmarked · 6-digit HUID</dd>
+                    </div>
+                    <div>
+                      <dt>Includes</dt>
+                      <dd>{p.pieces}</dd>
+                    </div>
+                    {p.details.map((d) => (
+                      <div key={d}>
+                        <dt>·</dt>
+                        <dd>{d}</dd>
+                      </div>
+                    ))}
+                  </dl>,
+                ],
+                ['Exchange value', `Should you ever exchange this piece with us, its silver alone is worth about ${rupee(ex.net)} at today’s rate (${grams(ex.fine)} of fine silver, less ${PRICING.exchangeDeductionPct}% melting loss).`],
+                ['Care', 'Keep in the pouch provided, away from perfume and moisture. Oxidised pieces should be wiped dry rather than polished — the darkened recesses are part of the design. Complimentary cleaning at the showroom, always.'],
+                ['Delivery & returns', 'Complimentary insured delivery across India. Unworn pieces may be returned within 7 days. Handmade pieces vary slightly in weight; your invoice reflects the exact piece.'],
+              ]}
+            />
+            <ul className="pp-promise">
+              <li>Complimentary insured delivery</li>
+              <li>BIS hallmarked</li>
+              <li>Lifetime exchange</li>
+            </ul>
           </div>
-          <div className="piece-decoded">
-            <h3 className="h4">The price, decoded</h3>
-            <PriceDecoded p={p} rate={rate} />
-          </div>
-          <Accordion
-            items={[
-              ['About this piece', <><p>{p.description}</p><ul className="ticks">{p.details.map((d) => <li key={d}>{d}</li>)}</ul></>],
-              ['Exchange value today', `If you exchange this piece with us later, its silver alone is worth about ${rupee(ex.net)} at today’s rate (${grams(ex.fine)} fine silver, less ${PRICING.exchangeDeductionPct}% melting loss). Making and GST are not refundable.`],
-              ['Care', 'Store in the zip pouch provided, away from perfume and moisture. Oxidised pieces should be wiped dry, not polished — the dark recesses are part of the design. Free cleaning at the store, any time.'],
-              ['Delivery & returns', 'Fully insured delivery across India, free above ₹5,000. Unworn pieces can be returned within 7 days. Your invoice uses the actual weighed piece (handmade pieces vary ±3%).'],
-            ]}
-          />
         </div>
       </div>
-      <section className="sec wrap">
-        <div className="row-head">
-          <h2 className="h3">Complete the look</h2>
-          <Link to={`/shop/${p.line}`} viewTransition className="link-arrow">
-            {LINES[p.line].name} <Icon name="arrow" size={16} />
-          </Link>
+      <section className="pp-more">
+        <div className="wrap">
+          <p className="eyebrow">From {LINES[p.line].name}</p>
+          <h2 className="h2">
+            You may also <em>admire</em>
+          </h2>
+          <div className="grid look pp-related">
+            {related.slice(0, 3).map((r) => (
+              <ProductCard key={r.id} p={r} sizes="(max-width: 820px) 50vw, 33vw" />
+            ))}
+          </div>
+          {seen.length > 0 && (
+            <>
+              <p className="eyebrow pp-seen-h">Recently viewed</p>
+              <div className="pp-seen">
+                {seen.map((r) => (
+                  <Link key={r.id} to={`/piece/${r.id}`} viewTransition>
+                    <Img id={r.id} alt={r.name} sizes="120px" />
+                    <span>{r.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
         </div>
-        <div className="grid">
-          {related.map((r) => (
-            <ProductCard key={r.id} p={r} sizes="(max-width: 820px) 50vw, 25vw" />
-          ))}
-        </div>
-        {seen.length > 0 && (
-          <>
-            <div className="row-head">
-              <h2 className="h3">Recently viewed</h2>
-            </div>
-            <div className="grid">
-              {seen.map((r) => (
-                <ProductCard key={r.id} p={r} sizes="(max-width: 820px) 50vw, 25vw" />
-              ))}
-            </div>
-          </>
-        )}
       </section>
       <div className="buybar">
         <div>
           <small>{p.name}</small>
-          <b>{rupee(price.total * qty)}</b>
+          <b>{rupee(price.total)}</b>
         </div>
-        <button className="btn btn-dark" onClick={() => add(p.id, { size, qty })}>
+        <button className="pp-add sm" onClick={() => add(p.id, { size, qty: 1 })}>
           Add to bag
         </button>
       </div>
