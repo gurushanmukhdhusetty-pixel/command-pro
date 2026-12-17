@@ -52,7 +52,7 @@ function Hero() {
   return (
     <section className="hero" ref={ref}>
       <div className="hero-img">
-        <Img id={HERO_ID} alt="Mandala oxidised bridal set by VCH Jewellers" sizes="100vw" eager />
+        <Img id={HERO_ID} alt="Mandala oxidised bridal set by Krishna Jewelers" sizes="100vw" eager />
       </div>
       <svg className="hero-mask" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -388,12 +388,12 @@ function Promise() {
     ['Priced live', 'Every piece is re-priced from the Hyderabad silver rate, minute by minute.'],
     ['Every rupee shown', 'Metal, making, stones, hallmark and GST — itemised on every piece.'],
     ['BIS hallmarked', 'Each piece carries a 6-digit HUID you can verify on the BIS CARE app.'],
-    ['Exchange anytime', 'Bring any VCH piece back at the day’s silver value, less melting loss.'],
+    ['Exchange anytime', 'Bring any Krishna piece back at the day’s silver value, less melting loss.'],
   ];
   return (
     <section className="sec promise">
       <div className="wrap">
-        <SectionHead index="07" eyebrow="The VCH promise" title={<>Silver you can <em>trust</em></>} />
+        <SectionHead index="07" eyebrow="The Krishna promise" title={<>Silver you can <em>trust</em></>} />
         <div className="promise-grid">
           {items.map(([h, t], i) => (
             <div key={h} className="promise-item" data-reveal>

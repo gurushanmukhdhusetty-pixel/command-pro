@@ -88,7 +88,7 @@ export default function Bullion() {
       <section className="bul-hero dark">
         <div className="wrap bul-hero-in">
           <div>
-            <p className="eyebrow">VCH bullion desk</p>
+            <p className="eyebrow">Krishna bullion desk</p>
             <Lines as="h1" className="display" immediate>
               Coins &amp; <em>bars</em>
             </Lines>
@@ -176,7 +176,7 @@ export default function Bullion() {
               <b>No cash at ₹2 lakh+</b> Payments of ₹2 lakh or more by UPI, NEFT, RTGS or card only.
             </li>
             <li>
-              <b>Assured buyback</b> Sealed VCH bullion bought back at the live rate less 1% (gold) or 2.5% (silver).
+              <b>Assured buyback</b> Sealed Krishna bullion bought back at the live rate less 1% (gold) or 2.5% (silver).
             </li>
             <li>
               <b>Insured delivery</b> Free insured delivery in Hyderabad above ₹50,000.

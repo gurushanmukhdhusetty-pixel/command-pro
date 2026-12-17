@@ -18,12 +18,12 @@ export default function Visit() {
   const root = useRef();
   const open = useOpenNow();
   const [f, setF] = useState({ name: '', phone: '', date: '', time: '11:30', purpose: 'Bridal jewellery', notes: '' });
-  useMeta('Visit VCH Jewellers', 'Visit our showroom near Charminar, Hyderabad, or book a private viewing.');
+  useMeta('Visit Krishna Jewelers', 'Visit our showroom near Charminar, Hyderabad, or book a private viewing.');
   usePageMotion(root);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = (e) => {
     e.preventDefault();
-    const msg = `Namaste VCH Jewellers! I'd like to book a visit.\nName: ${f.name}\nPhone: ${f.phone}\nWhen: ${f.date} at ${f.time}\nFor: ${f.purpose}${f.notes ? `\nNotes: ${f.notes}` : ''}`;
+    const msg = `Namaste Krishna Jewelers! I'd like to book a visit.\nName: ${f.name}\nPhone: ${f.phone}\nWhen: ${f.date} at ${f.time}\nFor: ${f.purpose}${f.notes ? `\nNotes: ${f.notes}` : ''}`;
     window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   };
   return (
@@ -72,7 +72,7 @@ export default function Visit() {
             </p>
           </div>
           <div className="map">
-            <iframe title="Map to VCH Jewellers" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(STORE.mapQuery)}&output=embed`} />
+            <iframe title="Map to Krishna Jewelers" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(STORE.mapQuery)}&output=embed`} />
           </div>
         </div>
         <form className="form" onSubmit={submit} data-reveal>

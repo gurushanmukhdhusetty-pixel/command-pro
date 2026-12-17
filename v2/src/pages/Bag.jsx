@@ -35,7 +35,7 @@ export default function Bag() {
   const gst = lines.reduce((s, l) => s + l.gst * l.c.qty, 0);
   const ship = total >= 5000 || !total ? 0 : 150;
   const msg = encodeURIComponent(
-    `Namaste VCH Jewellers! I'd like to place an order:\n\n${lines.map((l, i) => `${i + 1}. ${l.name} (${l.meta}) × ${l.c.qty} — ${rupee(l.unit * l.c.qty)}`).join('\n')}\n\nEstimated total ${rupee(total + ship)} incl. GST\nSilver ${rupee2(rates.silver)}/g · Gold 24K ${rupee(rates.gold24)}/10g`,
+    `Namaste Krishna Jewelers! I'd like to place an order:\n\n${lines.map((l, i) => `${i + 1}. ${l.name} (${l.meta}) × ${l.c.qty} — ${rupee(l.unit * l.c.qty)}`).join('\n')}\n\nEstimated total ${rupee(total + ship)} incl. GST\nSilver ${rupee2(rates.silver)}/g · Gold 24K ${rupee(rates.gold24)}/10g`,
   );
   return (
     <div className="page bag" ref={root}>

@@ -1,4 +1,4 @@
-// VCH v2 · /api/rates — live Hyderabad silver & gold rates + real history.
+// Krishna v2 · /api/rates — live Hyderabad silver & gold rates + real history.
 // Priority: store board rate (env) → Goodreturns Hyderabad city rate (what Google shows) → IBJA benchmark.
 // Also returns 10-day daily history, monthly open/close/high/low, and international spot for reference.
 // All INR rates exclude GST. Cached at the edge for 5 minutes.
@@ -91,10 +91,10 @@ const sane = (r) => r && r.silver > 30 && r.silver < 2000 && r.gold24 > 20000 &&
 
 // Optional store board rate, set in Vercel → Settings → Environment Variables (₹ per gram / per 10 g)
 function board() {
-  const s = +process.env.VCH_SILVER_PER_GRAM;
-  const g = +process.env.VCH_GOLD24_PER_10G;
+  const s = +(process.env.KJ_SILVER_PER_GRAM || process.env.VCH_SILVER_PER_GRAM);
+  const g = +(process.env.KJ_GOLD24_PER_10G || process.env.VCH_GOLD24_PER_10G);
   if (!(s > 0)) return null;
-  return { silver: s, gold24: g > 0 ? g : null, gold22: g > 0 ? g * 0.916 : null, source: 'VCH store board rate' };
+  return { silver: s, gold24: g > 0 ? g : null, gold22: g > 0 ? g * 0.916 : null, source: 'Krishna store board rate' };
 }
 
 export default async function handler(req, res) {

@@ -1,4 +1,4 @@
-// VCH v2 catalogue — only pieces with real photography (or photoreal studio renders).
+// Krishna v2 catalogue — only pieces with real photography (or photoreal studio renders).
 export const LINES = {
   bridal: {
     id: 'bridal',
@@ -58,7 +58,7 @@ export const PRODUCTS = [
   { id: 'engraved-silver-glass-pair', name: 'Engraved Silver Glasses (Pair)', line: 'home', category: 'Tableware', purity: 999, weight: 152, making: 45, extras: [], tags: ['home', 'wedding'], pieces: 'Pair', description: 'Hand-engraved tumblers with a Golconda-arch band — the classic Hyderabadi wedding and gruhapravesam gift.', details: ['200 ml each', 'Name engraving available'] },
   { id: 'annaprashan-bowl-spoon', name: 'Annaprashan Bowl & Spoon', line: 'home', category: 'Tableware', purity: 999, weight: 110, making: 65, extras: [], badge: 'Gift idea', tags: ['baby', 'home'], pieces: 'Bowl · spoon', description: 'Baby’s first silver — a rounded bowl and soft-edged spoon for the annaprashan ceremony.', details: ['Rounded, baby-safe edges', 'Free name engraving'] },
   { id: 'panchapatra-uddharini', name: 'Panchapatra & Uddharini', line: 'home', category: 'Pooja Articles', purity: 999, weight: 72, making: 60, extras: [], tags: ['home', 'festival'], pieces: 'Vessel · spoon', description: 'The sacred water vessel and long-handled spoon for daily pooja and sandhyavandanam.', details: ['99.9 fine silver', 'Height ~3 in'] },
-  { id: 'lakshmi-ganesh-pooja-coin', name: 'Pooja Coin · 20 g', line: 'home', category: 'Coins', purity: 999, weight: 20, making: 25, extras: [], tags: ['festival', 'baby', 'home'], pieces: 'Coin', description: 'A 20 g fine-silver pooja coin with the VCH lotus — a Dhanteras favourite.', details: ['Sealed pack', 'Certificate of purity'] },
+  { id: 'lakshmi-ganesh-pooja-coin', name: 'Pooja Coin · 20 g', line: 'home', category: 'Coins', purity: 999, weight: 20, making: 25, extras: [], tags: ['festival', 'baby', 'home'], pieces: 'Coin', description: 'A 20 g fine-silver pooja coin with a lotus motif — a Dhanteras favourite.', details: ['Sealed pack', 'Certificate of purity'] },
 ];
 
 export const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))];

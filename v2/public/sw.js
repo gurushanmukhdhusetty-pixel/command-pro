@@ -1,5 +1,5 @@
-// VCH service worker — app shell network-first, images & built assets cache-first, rates network-first.
-const V = 'vch-v2-1';
+// Krishna service worker — app shell network-first, images & built assets cache-first, rates network-first.
+const V = 'kj-v2-1';
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

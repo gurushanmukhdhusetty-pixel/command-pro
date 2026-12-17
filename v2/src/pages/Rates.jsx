@@ -16,7 +16,7 @@ function Exchange() {
   const [pid, setPid] = useState('925');
   const pur = EXCHANGE_PURITY.find((x) => x.id === pid);
   const r = exchangeValue(+w || 0, pur.factor, rates.silver);
-  const msg = encodeURIComponent(`Namaste VCH Jewellers! I'd like to exchange old silver: about ${grams(+w || 0)} (${pur.label}). Your calculator shows ~${rupee(r.net)} today.`);
+  const msg = encodeURIComponent(`Namaste Krishna Jewelers! I'd like to exchange old silver: about ${grams(+w || 0)} (${pur.label}). Your calculator shows ~${rupee(r.net)} today.`);
   return (
     <section className="sec exchange" id="exchange">
       <div className="wrap split">

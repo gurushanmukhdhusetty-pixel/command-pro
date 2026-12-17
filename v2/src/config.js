@@ -1,12 +1,12 @@
-// Store details — replace the placeholders with VCH Jewellers' real details.
+// Store details — replace the placeholders with Krishna Jewelers' real details.
 export const STORE = {
-  name: 'VCH Jewellers',
+  name: 'Krishna Jewelers',
   city: 'Hyderabad',
   phoneDisplay: '+91 90000 00000',
   phone: '+919000000000',
   whatsapp: '919000000000', // digits only, with country code
-  email: 'hello@vchjewellers.in',
-  address: ['VCH Jewellers', 'Pathergatti Road, near Charminar', 'Hyderabad, Telangana 500002'],
+  email: 'hello@krishnajewelers.in',
+  address: ['Krishna Jewelers', 'Pathergatti Road, near Charminar', 'Hyderabad, Telangana 500002'],
   mapQuery: 'Pathergatti Road, Charminar, Hyderabad',
   hours: [
     ['Mon – Sat', '10:30 am – 8:30 pm'],

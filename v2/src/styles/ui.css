@@ -163,8 +163,8 @@
 .wordmark b {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: 1.32rem;
-  letter-spacing: 0.32em;
+  font-size: 1.12rem;
+  letter-spacing: 0.26em;
 }
 .wordmark i {
   font-family: var(--serif);
@@ -432,9 +432,9 @@
 .ftr-word {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: clamp(7rem, 31vw, 34rem);
+  font-size: clamp(4rem, 15.5vw, 17rem);
   line-height: 0.8;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-align: center;
   margin: 60px 0 -0.12em;
   background: linear-gradient(180deg, rgba(241, 235, 223, 0.18), rgba(241, 235, 223, 0.02) 85%);
@@ -1331,7 +1331,7 @@ html.has-cursor [data-cursor] {
     height: 32px;
   }
   .wordmark b {
-    font-size: 1.1rem;
+    font-size: 0.96rem;
   }
   .wordmark i {
     font-size: 0.86rem;

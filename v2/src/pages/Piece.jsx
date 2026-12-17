@@ -82,7 +82,7 @@ export default function Piece() {
   const seen = recent.filter((r) => r !== p.id).map(byId).filter(Boolean).slice(0, 4);
   const until = lk && new Date(lk.until).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
   const wa = encodeURIComponent(
-    `Namaste VCH Jewellers! I'd like to order:\n${p.name}${size ? ` (size ${size})` : ''} × ${qty}\n${grams(p.weight)}, ${PURITY[p.purity].label}\nPrice shown: ${rupee(price.total * qty)} at silver ${rupee2(rate)}/g${lk ? ` (rate locked until ${until})` : ''}\n${location.href}`,
+    `Namaste Krishna Jewelers! I'd like to order:\n${p.name}${size ? ` (size ${size})` : ''} × ${qty}\n${grams(p.weight)}, ${PURITY[p.purity].label}\nPrice shown: ${rupee(price.total * qty)} at silver ${rupee2(rate)}/g${lk ? ` (rate locked until ${until})` : ''}\n${location.href}`,
   );
   const ld = {
     '@context': 'https://schema.org',
@@ -90,7 +90,7 @@ export default function Piece() {
     name: p.name,
     image: `${location.origin}${img(p.id)}`,
     description: p.description,
-    brand: { '@type': 'Brand', name: 'VCH Jewellers' },
+    brand: { '@type': 'Brand', name: 'Krishna Jewelers' },
     material: PURITY[p.purity].label,
     weight: { '@type': 'QuantitativeValue', value: p.weight, unitCode: 'GRM' },
     offers: { '@type': 'Offer', priceCurrency: 'INR', price: price.total, availability: 'https://schema.org/InStock' },

@@ -46,7 +46,7 @@ export default function Trousseau() {
       return { ...pk, [slot]: next };
     });
   const msg = encodeURIComponent(
-    `Namaste VCH Jewellers! Here is my bridal trousseau:\n\n${chosen.map((p, i) => `${i + 1}. ${p.name} — ${rupee(priceProduct(p, rates.silver).total)}`).join('\n')}\n\nTotal ${rupee(total)} (${grams(weight)} silver) at ${rupee(rates.silver)}/g. I'd like to book a bridal appointment.`,
+    `Namaste Krishna Jewelers! Here is my bridal trousseau:\n\n${chosen.map((p, i) => `${i + 1}. ${p.name} — ${rupee(priceProduct(p, rates.silver).total)}`).join('\n')}\n\nTotal ${rupee(total)} (${grams(weight)} silver) at ${rupee(rates.silver)}/g. I'd like to book a bridal appointment.`,
   );
   return (
     <div className="page trousseau" ref={root}>
@@ -104,7 +104,7 @@ export default function Trousseau() {
             Add all to bag
           </button>
           <a className={`btn btn-wa ${chosen.length ? '' : 'disabled'}`} href={chosen.length ? `https://wa.me/${STORE.whatsapp}?text=${msg}` : undefined} target="_blank" rel="noreferrer">
-            <Icon name="whatsapp" /> Send to VCH
+            <Icon name="whatsapp" /> Send to Krishna
           </a>
           {chosen.length > 0 && (
             <button className="link" onClick={() => setPick({})}>

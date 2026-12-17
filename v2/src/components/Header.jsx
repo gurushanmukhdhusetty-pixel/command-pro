@@ -132,7 +132,7 @@ export default function Header() {
               Trousseau
             </NavLink>
           </nav>
-          <Link to="/" viewTransition className="hdr-brand" aria-label="VCH Jewellers home">
+          <Link to="/" viewTransition className="hdr-brand" aria-label="Krishna Jewelers home">
             <Monogram size={38} />
             <Wordmark />
           </Link>

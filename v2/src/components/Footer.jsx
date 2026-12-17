@@ -44,11 +44,11 @@ export default function Footer() {
         </div>
       </div>
       <div className="ftr-word" aria-hidden="true">
-        VCH
+        KRISHNA
       </div>
       <div className="wrap ftr-base">
         <span>
-          © {new Date().getFullYear()} VCH Jewellers, Hyderabad · GSTIN {STORE.gstin}
+          © {new Date().getFullYear()} Krishna Jewelers, Hyderabad · GSTIN {STORE.gstin}
         </span>
         <span>Prices follow the Hyderabad silver &amp; gold rate and are confirmed at billing on actual weight.</span>
       </div>

@@ -9,7 +9,7 @@ const QA = [
   ['What is the difference between 92.5 and 99.9 silver?', '99.9 (fine) silver is almost pure — used for pooja articles, coins and bars. 92.5 (sterling) is alloyed with 7.5% copper for strength, which jewellery needs to hold its shape and stones.'],
   ['Is every piece hallmarked?', 'Yes. Every piece is BIS hallmarked with a 6-digit HUID that you can verify on the BIS CARE app.'],
   ['Will my invoice match the website?', 'Silver moves through the day, so prices are indicative until billed. Handmade pieces can vary ±3% in weight; your invoice uses the actual weighed piece.'],
-  ['Exchange & buyback', 'Exchange any VCH piece at the day’s silver value of its metal content, less 5% melting loss (making and GST are not refunded). Sealed VCH bullion is bought back at the live rate less 1% (gold) or 2.5% (silver).'],
+  ['Exchange & buyback', 'Exchange any Krishna piece at the day’s silver value of its metal content, less 5% melting loss (making and GST are not refunded). Sealed Krishna bullion is bought back at the live rate less 1% (gold) or 2.5% (silver).'],
   ['Returns', 'Unworn, non-customised pieces can be returned within 7 days. Engraved and made-to-order pieces are exchange-only.'],
   ['Do you deliver outside Hyderabad?', 'Yes — fully insured delivery across India, free above ₹5,000.'],
   ['What do I need for bullion purchases?', 'PAN for purchases of ₹2 lakh or more. Payments of ₹2 lakh and above cannot be made in cash.'],

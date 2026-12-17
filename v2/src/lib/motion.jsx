@@ -112,7 +112,7 @@ export function usePageMotion(scope, deps = []) {
 
 export function useMeta(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} · VCH Jewellers` : 'VCH Jewellers · Royal Silver, Hyderabad';
+    document.title = title ? `${title} · Krishna Jewelers` : 'Krishna Jewelers · Royal Silver, Hyderabad';
     if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }

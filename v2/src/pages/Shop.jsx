@@ -28,7 +28,7 @@ export default function Shop() {
   const [max, setMax] = useState(0);
   const [sort, setSort] = useState('featured');
   const [sheet, setSheet] = useState(false);
-  useMeta(L ? L.name : 'Shop all silver', L ? L.tagline : 'Every VCH piece, priced live on the Hyderabad silver rate.');
+  useMeta(L ? L.name : 'Shop all silver', L ? L.tagline : 'Every Krishna piece, priced live on the Hyderabad silver rate.');
 
   const pool = useMemo(() => PRODUCTS.filter((p) => !L || p.line === L.id).map((p) => ({ p, price: priceProduct(p, rates.silver).total })), [L, rates.silver]);
   const cats = [...new Set(pool.map(({ p }) => p.category))];
