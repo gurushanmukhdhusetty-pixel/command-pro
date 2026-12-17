@@ -8,7 +8,6 @@ export function SectionHead({ index, eyebrow, title, intro, align = 'left', chil
   return (
     <div className={`shead ${align}`}>
       <div className="shead-meta" data-reveal>
-        {index && <span className="shead-idx">{index}</span>}
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       </div>
       <Lines className="h2">{title}</Lines>

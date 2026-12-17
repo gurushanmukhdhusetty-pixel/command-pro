@@ -5,7 +5,7 @@ import Icon from '../components/Icon';
 import Odometer from '../components/Odometer';
 import PriceDecoded from '../components/PriceDecoded';
 import RateChart from '../components/RateChart';
-import { SectionHead, Magnetic, Marquee } from '../components/Bits';
+import { SectionHead, Magnetic } from '../components/Bits';
 import { Lines, usePageMotion, useMeta, gsap, useGSAP, ScrollTrigger } from '../lib/motion';
 import { useRates, statusLabel } from '../lib/rates';
 import { priceProduct, priceBullion } from '../lib/pricing';
@@ -94,55 +94,58 @@ function Hero() {
   );
 }
 
+function Statement() {
+  return (
+    <section className="sec statement">
+      <div className="wrap">
+        <p className="eyebrow" data-reveal>Krishna Jewelers · Hyderabad</p>
+        <Lines as="p" className="statement-text">
+          Oxidised silver, chased and finished by hand — hallmarked, honestly weighed, and priced <em>openly</em> on the day’s silver rate.
+        </Lines>
+      </div>
+    </section>
+  );
+}
+
 function RateBand() {
-  const { rates, change, history, status, source, updatedAt } = useRates();
-  const pts = useMemo(() => [...history.silver].reverse().map((r) => ({ v: r.kg, label: r.date.replace(/, \d{4}$/, '') })), [history.silver]);
+  const { rates, change, source, updatedAt, status } = useRates();
   const Chg = ({ c, mult = 1 }) =>
-    c ? (
-      <span className={`chg ${c.abs > 0 ? 'up' : c.abs < 0 ? 'down' : ''}`}>
-        {c.abs > 0 ? '▲' : c.abs < 0 ? '▼' : '•'} {rupee(Math.abs(c.abs * mult))} · {Math.abs(c.pct).toFixed(2)}%
+    c && c.abs !== 0 ? (
+      <span className={`rt-chg ${c.abs > 0 ? 'up' : 'down'}`}>
+        {c.abs > 0 ? '▲' : '▼'} {rupee(Math.abs(c.abs * mult))} today
       </span>
     ) : (
-      <span className="chg">vs yesterday</span>
+      <span className="rt-chg">Unchanged today</span>
     );
   return (
-    <section className="sec rateband">
-      <div className="wrap rb-grid">
-        <SectionHead index="01" eyebrow="The market, live" title={<>Today’s silver, <em>to the rupee</em></>} intro={`Every price on this site moves with the Hyderabad silver and gold rate — ${source}. Updated ${timeAgo(updatedAt)}.`}>
-          <Link to="/rates" viewTransition className="link-arrow" data-reveal>
-            Full rate board &amp; exchange calculator <Icon name="arrow" size={16} />
-          </Link>
-        </SectionHead>
-        <div className="rb-board" data-reveal>
-          <div className="rb-cell big">
-            <small>
-              Silver 999 · per kg <span className={`pill ${status}`}>{statusLabel(status)}</span>
-            </small>
-            <Odometer value={rates.silver * 1000} />
+    <section className="sec today">
+      <div className="wrap">
+        <p className="eyebrow" data-reveal>
+          <i className={`dot-live ${status}`} /> Today in Hyderabad
+        </p>
+        <div className="rt-row" data-reveal>
+          <div>
+            <small>Silver 999 · per kg</small>
+            <b>{rupee(rates.silver * 1000)}</b>
             <Chg c={change.silver} />
           </div>
-          <div className="rb-cell">
-            <small>Silver 999 · per gram</small>
-            <Odometer value={rates.silver} format={rupee2} />
-          </div>
-          <div className="rb-cell">
-            <small>Silver 92.5 · per gram</small>
-            <Odometer value={rates.silver * 0.925} format={rupee2} />
-          </div>
-          <div className="rb-cell">
+          <div>
             <small>Gold 24K · per 10 g</small>
-            <Odometer value={rates.gold24} />
+            <b>{rupee(rates.gold24)}</b>
             <Chg c={change.gold24} mult={10} />
           </div>
-          <div className="rb-cell">
+          <div>
             <small>Gold 22K · per 10 g</small>
-            <Odometer value={rates.gold22} />
-          </div>
-          <div className="rb-chart">
-            <small>Silver · last {pts.length || 10} days · ₹ per kg</small>
-            <RateChart points={pts} height={210} />
+            <b>{rupee(rates.gold22)}</b>
+            <span className="rt-chg">Excluding GST</span>
           </div>
         </div>
+        <p className="rt-note" data-reveal>
+          {source} · updated {timeAgo(updatedAt)} ·{' '}
+          <Link to="/rates" viewTransition>
+            Rate history &amp; exchange calculator
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -170,7 +173,6 @@ function Houses() {
     <section className="sec houses" ref={ref}>
       <div className="houses-track" ref={track}>
         <div className="house-intro">
-          <span className="shead-idx">02</span>
           <p className="eyebrow">Three houses of silver</p>
           <h2 className="h2">
             From the <em>mandap</em> to the pooja room
@@ -186,7 +188,6 @@ function Houses() {
                 <Img id={l.hero} alt={l.name} sizes="(max-width: 820px) 90vw, 40vw" />
               </div>
               <div className="house-cap">
-                <span className="house-n">0{i + 1}</span>
                 <small>{l.kicker}</small>
                 <h3>{l.name}</h3>
                 <p>{l.tagline}</p>
@@ -237,7 +238,6 @@ function VaultSection() {
     <section className={`sec vault dark ${gl ? 'is-gl' : ''}`} ref={ref}>
       <div className="vault-head wrap">
         <div>
-          <span className="shead-idx">03</span>
           <p className="eyebrow">The Vault</p>
           <h2 className="h2">
             Signature <em>pieces</em>
@@ -286,7 +286,7 @@ function Decoded() {
   return (
     <section className="sec decoded-sec">
       <div className="wrap">
-        <SectionHead index="04" eyebrow="The price, decoded" title={<>Every rupee, <em>on the label</em></>} intro="No hidden “wastage”. Pick a piece and see exactly what you pay for — then drag the slider to see how it moves with the silver market." />
+        <SectionHead align="center" eyebrow="The price, decoded" title={<>Every rupee, <em>on the label</em></>} intro="No hidden “wastage”. Pick a piece and see exactly what you pay for — then drag the slider to see how it moves with the silver market." />
         <div className="dc-grid" data-reveal>
           <div className="dc-picker">
             {DECODE_IDS.map((pid) => {
@@ -326,14 +326,13 @@ function Tools() {
   return (
     <section className="sec tools">
       <div className="wrap">
-        <SectionHead index="05" eyebrow="Made for you" title={<>Tools that make <em>buying silver</em> simple</>} />
+        <SectionHead align="center" eyebrow="Services" title={<>At your <em>service</em></>} />
         <div className="tools-grid">
           {tools.map(([to, t, d, img], i) => (
             <Link key={to} to={to} viewTransition className="tool" data-reveal data-cursor="Open">
               <div className="tool-img">
                 <Img id={img} alt="" sizes="(max-width: 820px) 100vw, 33vw" />
               </div>
-              <span className="tool-n">0{i + 1}</span>
               <h3>{t}</h3>
               <p>{d}</p>
               <span className="link-arrow">
@@ -355,7 +354,7 @@ function BullionTeaser() {
     <section className="sec bt dark">
       <div className="wrap bt-grid">
         <div>
-          <SectionHead index="06" eyebrow="Coins & bars" title={<>Invest in <em>metal</em></>} intro="999 silver coins and bars up to 1 kg, 24K gold from 1 g — sealed, serial-numbered and bought back at the live rate." />
+          <SectionHead eyebrow="Coins & bars" title={<>Invest in <em>metal</em></>} intro="999 silver coins and bars up to 1 kg, 24K gold from 1 g — sealed, serial-numbered and bought back at the live rate." />
           <div className="bt-prices" data-reveal>
             <div>
               <small>Silver bar · 1 kg</small>
@@ -384,25 +383,15 @@ function BullionTeaser() {
 }
 
 function Promise() {
-  const items = [
-    ['Priced live', 'Every piece is re-priced from the Hyderabad silver rate, minute by minute.'],
-    ['Every rupee shown', 'Metal, making, stones, hallmark and GST — itemised on every piece.'],
-    ['BIS hallmarked', 'Each piece carries a 6-digit HUID you can verify on the BIS CARE app.'],
-    ['Exchange anytime', 'Bring any Krishna piece back at the day’s silver value, less melting loss.'],
-  ];
+  const items = ['Priced live, every rupee shown', 'BIS hallmarked · HUID', 'Lifetime exchange', 'Complimentary insured delivery'];
   return (
-    <section className="sec promise">
+    <section className="promise-row">
       <div className="wrap">
-        <SectionHead index="07" eyebrow="The Krishna promise" title={<>Silver you can <em>trust</em></>} />
-        <div className="promise-grid">
-          {items.map(([h, t], i) => (
-            <div key={h} className="promise-item" data-reveal>
-              <span>0{i + 1}</span>
-              <h3>{h}</h3>
-              <p>{t}</p>
-            </div>
-          ))}
-        </div>
+        {items.map((t) => (
+          <span key={t} data-reveal>
+            {t}
+          </span>
+        ))}
       </div>
     </section>
   );
@@ -444,9 +433,9 @@ export default function Home() {
   return (
     <div ref={root} className="page home">
       <Hero />
-      <RateBand />
-      <Marquee items={['Hand-oxidised', 'Mirror work', 'Ghungroo', 'Temple repoussé', '92.5 sterling', '99.9 fine', 'BIS hallmarked', 'Made in Hyderabad']} />
+      <Statement />
       <Houses />
+      <RateBand />
       <VaultSection />
       <Decoded />
       <Tools />
