@@ -73,7 +73,7 @@ function Exchange() {
 
 export default function Rates() {
   const root = useRef();
-  const { rates, change, history, ibja, spot, status, source, asOf, updatedAt, refresh } = useRates();
+  const { rates, change, history, ibja, spot, intl, status, source, asOf, updatedAt, refresh } = useRates();
   const [metal, setMetal] = useState('silver');
   const [busy, setBusy] = useState(false);
   useMeta('Today’s silver rate in Hyderabad', 'Live Hyderabad silver and gold rates with 10-day history, monthly highs and lows, and an old-silver exchange calculator.');
@@ -85,7 +85,9 @@ export default function Rates() {
         : [...history.gold].reverse().map((r) => ({ v: r.g24 * 10, label: r.date.replace(/, \d{4}$/, '') })),
     [history, metal],
   );
-  const parity = spot?.xagUsd && spot?.usdInr ? ((spot.xagUsd * spot.usdInr) / 31.1035) * 1.06 : null;
+  const parity = intl?.silver ? intl.silver * 1.06 : null;
+  const goldPrem = intl?.gold24 ? (rates.gold24 / intl.gold24 - 1) * 100 : null;
+  const silverPrem = intl?.silver ? (rates.silver / intl.silver - 1) * 100 : null;
   return (
     <div className="page rates" ref={root}>
       <section className="rates-hero dark">
@@ -209,9 +211,14 @@ export default function Rates() {
             <small>India Bullion &amp; Jewellers Association</small>
           </div>
           <div>
-            <span>International parity</span>
+            <span>International silver + 6% duty</span>
             <b>{parity ? `${rupee2(parity)}/g` : '—'}</b>
-            <small>{spot?.xagUsd ? `$${spot.xagUsd.toFixed(2)}/oz × ₹${spot.usdInr.toFixed(2)} + 6% duty` : 'Spot feed unavailable'}</small>
+            <small>{spot?.xagUsd ? `$${spot.xagUsd.toFixed(2)}/oz × ₹${spot.usdInr.toFixed(2)}${silverPrem != null ? ` · Hyderabad premium ${silverPrem > 0 ? '+' : ''}${silverPrem.toFixed(1)}%` : ''}` : 'Spot feed unavailable'}</small>
+          </div>
+          <div>
+            <span>International gold 24K</span>
+            <b>{intl?.gold24 ? `${rupee(intl.gold24 / 10)}/g` : '—'}</b>
+            <small>{intl?.goldSource ? `${intl.goldSource}${goldPrem != null ? ` · Hyderabad premium ${goldPrem > 0 ? '+' : ''}${goldPrem.toFixed(1)}%` : ''}` : 'Feed unavailable'}</small>
           </div>
           <Link to="/faq" viewTransition className="link-arrow">
             How pricing works <Icon name="arrow" size={16} />

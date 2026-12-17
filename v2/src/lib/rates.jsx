@@ -78,6 +78,7 @@ export function RatesProvider({ children }) {
       asOf: india.asOf,
       ibja: data.ibja || null,
       spot: data.spot || null,
+      intl: data.intl || null,
       history: { silver: h.silver || [], gold: h.gold || [], months: h.months || [] },
       change: { silver: change(h.silver, 'kg'), gold24: change(h.gold, 'g24') },
       prev,

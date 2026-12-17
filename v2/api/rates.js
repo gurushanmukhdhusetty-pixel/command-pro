@@ -70,6 +70,14 @@ async function ibja() {
   return { silver: silverKg / 1000, gold24: g999, gold22: g916 || null, source: 'IBJA benchmark' };
 }
 
+// International gold in INR by carat (goldprice.dev, ~15-min delayed) — reference + last-resort fallback
+async function goldprice() {
+  const d = await get('https://api.goldprice.dev/v1/carat?currency=INR', true);
+  const g24 = +d.price_gram_24k, g22 = +d.price_gram_22k;
+  if (!(g24 > 0)) throw new Error('goldprice.dev: no data');
+  return { gold24PerGram: g24, gold22PerGram: g22, delayedMinutes: d.delayed_minutes, at: d.timestamp, source: 'goldprice.dev' };
+}
+
 async function spot() {
   const [ag, au, fx] = await Promise.all([
     get('https://api.gold-api.com/price/XAG', true),
@@ -90,19 +98,33 @@ function board() {
 }
 
 export default async function handler(req, res) {
-  const [gr, ib, sp] = await Promise.allSettled([goodreturns(), ibja(), spot()]);
+  const [gr, ib, sp, gp] = await Promise.allSettled([goodreturns(), ibja(), spot(), goldprice()]);
   const grV = gr.status === 'fulfilled' ? gr.value : null;
   const ibV = ib.status === 'fulfilled' && sane(ib.value) ? ib.value : null;
-  const market = grV && sane(grV.india) ? grV.india : ibV;
+  const spV = sp.status === 'fulfilled' ? sp.value : null;
+  const gpV = gp.status === 'fulfilled' ? gp.value : null;
+  // international reference: gold from goldprice.dev, silver from spot × USD/INR
+  const intl = {
+    gold24: gpV ? gpV.gold24PerGram * 10 : spV ? ((spV.xauUsd * spV.usdInr) / 31.1035) * 10 : null,
+    gold22: gpV ? gpV.gold22PerGram * 10 : null,
+    silver: spV ? (spV.xagUsd * spV.usdInr) / 31.1035 : null,
+    goldSource: gpV ? `goldprice.dev · ${gpV.delayedMinutes}-min delay` : spV ? 'gold-api.com spot' : null,
+    goldAt: gpV?.at || null,
+  };
+  // last resort: international + 6% import duty, clearly labelled
+  const DUTY = 1.06;
+  const intlMarket = intl.silver && intl.gold24 ? { silver: intl.silver * DUTY, gold24: intl.gold24 * DUTY, gold22: intl.gold22 ? intl.gold22 * DUTY : null, source: 'International rate + 6% duty' } : null;
+  const market = grV && sane(grV.india) ? grV.india : ibV || (sane(intlMarket) ? intlMarket : null);
   const b = board();
   const india = b ? { ...market, ...Object.fromEntries(Object.entries(b).filter(([, v]) => v != null)) } : market;
   const body = {
     india: india || null,
     ibja: ibV,
     history: grV?.history || { silver: [], gold: [], months: [] },
-    spot: sp.status === 'fulfilled' ? sp.value : null,
+    spot: spV,
+    intl,
     at: Date.now(),
-    errors: [gr, ib, sp].filter((x) => x.status === 'rejected').map((x) => String(x.reason?.message || x.reason)),
+    errors: [gr, ib, sp, gp].filter((x) => x.status === 'rejected').map((x) => String(x.reason?.message || x.reason)),
   };
   if (!sane(india)) {
     res.setHeader('Cache-Control', 'no-store');
